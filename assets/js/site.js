@@ -61,19 +61,32 @@
     });
   }
 
-  // Journal category filter.
+  // Journal category filter. The active category is mirrored in the URL
+  // hash (e.g. /journal/#buying-tips) so a filtered view can be linked.
   const journal = document.querySelector("[data-journal-grid]");
   if (journal) {
     const chips = document.querySelectorAll("[data-cat]");
+    const empty = document.querySelector("[data-journal-empty]");
+    const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const apply = (chip) => {
+      chips.forEach((x) => x.classList.toggle("is-active", x === chip));
+      const f = chip.dataset.cat;
+      let shown = 0;
+      journal.querySelectorAll("[data-post-cat]").forEach((card) => {
+        const match = f === "All" || card.dataset.postCat === f;
+        card.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    };
     chips.forEach((c) => {
       c.addEventListener("click", () => {
-        chips.forEach((x) => x.classList.remove("is-active"));
-        c.classList.add("is-active");
-        const f = c.dataset.cat;
-        journal.querySelectorAll("[data-post-cat]").forEach((card) => {
-          card.style.display = f === "All" || card.dataset.postCat === f ? "" : "none";
-        });
+        apply(c);
+        const hash = c.dataset.cat === "All" ? "" : "#" + slug(c.dataset.cat);
+        history.replaceState(null, "", location.pathname + location.search + hash);
       });
     });
+    const initial = Array.from(chips).find((c) => "#" + slug(c.dataset.cat) === location.hash);
+    if (initial) apply(initial);
   }
 })();

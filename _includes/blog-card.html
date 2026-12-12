@@ -3,13 +3,16 @@
 {% assign t1 = tone[1] | default: "#E4DCCD" %}
 {% assign cat = include.post.category | default: "Notes" %}
 {% assign initial = cat | slice: 0, 1 | upcase %}
+{% assign total_posts = site.posts.size %}
+{% assign card_no = include.post.number | default: "01" %}
+{% for sp in site.posts %}{% if sp.url == include.post.url %}{% assign card_no = total_posts | minus: forloop.index0 %}{% endif %}{% endfor %}
 <a class="blog-card {% if include.large %}blog-card--large{% endif %}" data-post-cat="{{ cat }}" href="{{ include.post.url | relative_url }}" style="text-decoration:none; border:0;">
   <div class="blog-card__cover" style="background: linear-gradient(155deg, {{ t0 }} 0%, {{ t1 }} 100%);">
     <div class="blog-card__cover-frame" aria-hidden="true">
       <span class="blog-card__cover-cat">{{ cat }}</span>
       <span class="blog-card__cover-mark">{{ initial }}</span>
       <span class="blog-card__cover-rule"></span>
-      <span class="blog-card__cover-tag">Journal · No. {{ forloop.index | default: include.post.number | default: "01" }}</span>
+      <span class="blog-card__cover-tag">Journal · No. {{ card_no }}</span>
     </div>
   </div>
   <div class="blog-card__meta">
