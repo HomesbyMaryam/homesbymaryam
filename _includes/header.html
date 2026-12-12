@@ -20,7 +20,9 @@
   </button>
 </header>
 
-<aside class="nav-drawer" id="nav-drawer" aria-hidden="true">
+<div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+
+<aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Mobile menu">
   {% for link in site.nav %}
     {% assign current = false %}
     {% if page.url == link.url %}{% assign current = true %}{% endif %}
