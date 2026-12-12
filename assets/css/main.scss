@@ -1001,7 +1001,7 @@ main { min-height: 100vh; padding-top: 0; }
   .nav-drawer {
     display: flex;
     position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 80vw);
-    background: var(--ivory); padding: 96px 32px 32px;
+    background: var(--ivory); padding: 144px 32px 32px; /* clears the fixed header, which wraps to ~128px on phones */
     transform: translateX(100%); transition: transform var(--dur-base) var(--ease-standard);
     z-index: 40; display: flex; flex-direction: column; gap: 18px;
     box-shadow: var(--shadow-3);
