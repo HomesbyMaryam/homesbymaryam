@@ -1,10 +1,10 @@
 ---
 title: "A Guide to Approving Tenants in Ontario: Best Practices and Legal Considerations"
 date: 2025-05-13
-category: "Ontario Real Estate"
+category: "Tenant Management"
 read: "7 min"
 description: "Tenant screening protects your investment, but Ontario's regulatory environment imposes specific obligations on landlords. Here's how to balance rigour with compliance."
-tone: ["#d9cfb6", "#8e7c61"]
+tone: ["#DEDFE0", "#6E665C"]
 source: "https://homesbymaryam.ca/a-guide-to-approving-tenants-in-ontario-best-practices-and-legal-considerations/"
 ---
 

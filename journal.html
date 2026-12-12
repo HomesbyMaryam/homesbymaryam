@@ -10,10 +10,14 @@ permalink: /journal/
     <p class="eyebrow">The journal</p>
     <h1 class="section-title">Reading on the market.</h1>
 
-    {% assign cats = "All,Buying Tips,Selling Tips,Market Updates,Ontario Real Estate,Lifestyle" | split: "," %}
+    {% assign used_cats = site.posts | map: "category" | uniq %}
+    {% assign cat_order = "Market Updates,Buying Tips,Selling Tips,Investment,Neighbourhoods,Tenant Management" | split: "," %}
     <div class="filter-row" style="margin: 44px 0 56px;">
-      {% for c in cats %}
-        <button class="chip {% if forloop.first %}is-active{% endif %}" data-cat="{{ c }}" type="button">{{ c }}</button>
+      <button class="chip is-active" data-cat="All" type="button">All</button>
+      {% for c in cat_order %}
+        {% if used_cats contains c %}
+          <button class="chip" data-cat="{{ c }}" type="button">{{ c }}</button>
+        {% endif %}
       {% endfor %}
     </div>
 
@@ -22,6 +26,7 @@ permalink: /journal/
         {% include blog-card.html post=p %}
       {% endfor %}
     </div>
+    <p data-journal-empty hidden style="text-align:center; margin: 24px 0 0;">New articles in this category are on the way.</p>
 
     {% include author-block.html %}
   </div>
