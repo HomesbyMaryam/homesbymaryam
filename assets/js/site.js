@@ -13,11 +13,35 @@
   // Mobile nav drawer.
   const toggle = document.querySelector(".nav-toggle");
   const drawer = document.getElementById("nav-drawer");
+  const backdrop = document.querySelector("[data-nav-backdrop]");
   if (toggle && drawer) {
-    toggle.addEventListener("click", () => {
-      const open = drawer.classList.toggle("is-open");
+    const setOpen = (open, returnFocus) => {
+      drawer.classList.toggle("is-open", open);
+      if (backdrop) backdrop.classList.toggle("is-open", open);
+      document.body.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       drawer.setAttribute("aria-hidden", String(!open));
+      if (open) {
+        const first = drawer.querySelector("a");
+        if (first) first.focus({ preventScroll: true });
+      } else if (returnFocus) {
+        toggle.focus();
+      }
+    };
+    const isOpen = () => drawer.classList.contains("is-open");
+
+    toggle.addEventListener("click", () => setOpen(!isOpen(), true));
+    if (backdrop) backdrop.addEventListener("click", () => setOpen(false, true));
+    drawer.addEventListener("click", (e) => {
+      if (e.target.closest("a")) setOpen(false, false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) setOpen(false, true);
+    });
+    // Leaving the mobile layout while open would otherwise leave scroll locked.
+    window.matchMedia("(min-width: 961px)").addEventListener("change", (e) => {
+      if (e.matches && isOpen()) setOpen(false, false);
     });
   }
 

@@ -309,6 +309,7 @@ main { min-height: 100vh; padding-top: 0; }
 
 .nav-toggle { display: none; }
 .nav-drawer  { display: none; }
+.nav-backdrop { display: none; }
 
 /* ------------------------------------------------------------ */
 /* Hero                                                         */
@@ -984,15 +985,40 @@ main { min-height: 100vh; padding-top: 0; }
   .site-header.is-over-hero .nav-toggle span::before,
   .site-header.is-over-hero .nav-toggle span::after { background: var(--ivory); }
 
+  /* Open state: the toggle stays above the drawer and becomes a close (x). */
+  .nav-toggle span { transition: background var(--dur-fast) var(--ease-standard); }
+  .nav-toggle span::before, .nav-toggle span::after {
+    transition: top var(--dur-fast) var(--ease-standard), transform var(--dur-base) var(--ease-standard);
+  }
+  .nav-toggle[aria-expanded="true"] span { background: transparent !important; }
+  .nav-toggle[aria-expanded="true"] span::before { top: 0; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span::after  { top: 0; transform: rotate(-45deg); }
+  .nav-open .site-header.is-over-hero .nav-toggle { border-color: var(--border-strong); }
+  .nav-open .site-header.is-over-hero .nav-toggle span::before,
+  .nav-open .site-header.is-over-hero .nav-toggle span::after { background: var(--espresso); }
+  body.nav-open { overflow: hidden; }
+
   .nav-drawer {
     display: flex;
     position: fixed; top: 0; right: 0; bottom: 0; width: min(320px, 80vw);
     background: var(--ivory); padding: 96px 32px 32px;
     transform: translateX(100%); transition: transform var(--dur-base) var(--ease-standard);
-    z-index: 60; display: flex; flex-direction: column; gap: 18px;
+    z-index: 40; display: flex; flex-direction: column; gap: 18px;
     box-shadow: var(--shadow-3);
+    visibility: hidden;
+    transition: transform var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
   }
-  .nav-drawer.is-open { transform: translateX(0); }
+  .nav-drawer.is-open {
+    transform: translateX(0); visibility: visible;
+    transition: transform var(--dur-base) var(--ease-standard), visibility 0s;
+  }
+  .nav-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 30;
+    background: rgba(42,38,34,0.45);
+    opacity: 0; visibility: hidden;
+    transition: opacity var(--dur-base) var(--ease-standard), visibility 0s linear var(--dur-base);
+  }
+  .nav-backdrop.is-open { opacity: 1; visibility: visible; transition: opacity var(--dur-base) var(--ease-standard), visibility 0s; }
   .nav-drawer a {
     font-family: var(--font-sans); font-size: 14px; letter-spacing: 0.18em;
     text-transform: uppercase; color: var(--walnut); border-bottom: 0;
