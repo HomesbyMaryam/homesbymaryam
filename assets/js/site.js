@@ -89,4 +89,59 @@
     const initial = Array.from(chips).find((c) => "#" + slug(c.dataset.cat) === location.hash);
     if (initial) apply(initial);
   }
+  // Home valuation form (Sell page). Posts to the endpoint in
+  // _config.yml (forms.valuation_endpoint) and shows the result inline.
+  // With no endpoint configured, it opens a prefilled email instead.
+  const valuation = document.querySelector("[data-valuation-form]");
+  if (valuation) {
+    const input = valuation.querySelector('input[name="address"]');
+    const button = valuation.querySelector('button[type="submit"]');
+    const status = document.getElementById("valuation-status");
+    const show = (msg, kind) => {
+      status.textContent = msg;
+      status.className = "form-status" + (kind ? " form-status--" + kind : "");
+      status.hidden = false;
+    };
+    const done = () => {
+      show("Thank you. Your valuation arrives within a few business days.", "success");
+      valuation.reset();
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "generate_lead", { form_name: "home_valuation" });
+      }
+    };
+    input.addEventListener("input", () => input.removeAttribute("aria-invalid"));
+    valuation.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const address = input.value.trim();
+      if (!address) {
+        input.setAttribute("aria-invalid", "true");
+        show("Please enter your home's address.", "error");
+        input.focus();
+        return;
+      }
+      const endpoint = valuation.getAttribute("action");
+      if (!endpoint) {
+        const to = valuation.dataset.mailto;
+        const subject = encodeURIComponent("Home valuation request");
+        const body = encodeURIComponent("Please prepare a market valuation for:\n\n" + address);
+        window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
+        show("Your email app should open with your address filled in. Press send and I'll take it from there.", "success");
+        return;
+      }
+      button.disabled = true;
+      fetch(endpoint, {
+        method: "POST",
+        body: new FormData(valuation),
+        headers: { Accept: "application/json" },
+      })
+        .then((r) => {
+          if (!r.ok) throw new Error(r.status);
+          done();
+        })
+        .catch(() => {
+          show("Something went wrong sending your request. Please email " + valuation.dataset.mailto + " instead.", "error");
+        })
+        .finally(() => { button.disabled = false; });
+    });
+  }
 })();

@@ -59,10 +59,16 @@ permalink: /sell/
         <p style="font-size:16px; color:var(--walnut); line-height:1.75; margin-top:14px; margin-bottom:32px;">
           Send me your address and I'll prepare a precise, hand-analysed market valuation. No sign on the lawn, no follow-up call you didn't ask for. Honest numbers and the reasoning behind them, delivered in a few business days.
         </p>
-        <form class="valuation-row" onsubmit="event.preventDefault();">
-          <input class="field__input" type="text" placeholder="Your home's address" aria-label="Home address" />
+        <form class="valuation-row" data-valuation-form
+              action="{{ site.forms.valuation_endpoint }}" method="POST"
+              data-mailto="{{ site.contact.email }}" novalidate>
+          <input class="field__input" type="text" name="address" autocomplete="street-address"
+                 placeholder="Your home's address" aria-label="Home address" required
+                 aria-describedby="valuation-status" />
+          <input type="hidden" name="_subject" value="Home valuation request (homesbymaryam.ca)" />
           <button class="btn btn--gold" type="submit">Get my valuation</button>
         </form>
+        <p class="form-status" id="valuation-status" role="status" aria-live="polite" hidden></p>
         <p style="font-size:12px; color:var(--ash); margin-top:14px; line-height:1.6;">
           No obligation. Your information stays with me. Never sold, never added to a marketing list.
         </p>

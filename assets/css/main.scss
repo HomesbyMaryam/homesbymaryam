@@ -617,6 +617,13 @@ main { min-height: 100vh; padding-top: 0; }
 .valuation-row .field__input {
   flex: 1; padding: 14px 16px;
 }
+.valuation-row .field__input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--terracotta); }
+.form-status {
+  font-family: var(--font-sans); font-size: 14px; line-height: 1.6;
+  color: var(--walnut); margin: 14px 0 0;
+}
+.form-status--error { color: var(--terracotta); }
+.form-status--success { color: var(--gold-deep); }
 
 /* Embedded map */
 .contact-map {
@@ -1036,6 +1043,7 @@ main { min-height: 100vh; padding-top: 0; }
   .blog-grid { grid-template-columns: 1fr; gap: 40px; }
 
   .two-col, .two-col--flip, .two-col--equal { grid-template-columns: 1fr; gap: 40px; }
+  .valuation-row { flex-direction: column; }
 
   .about-stats { flex-wrap: wrap; gap: 24px; }
 
