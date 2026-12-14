@@ -1,0 +1,15 @@
+{%- comment -%}
+  Responsive portrait photo (2:3). WebP at 480/800/1200 px wide, with the
+  original JPG as fallback. Regenerate the WebP files if a photo changes.
+  Params: name (file stem in assets/images/photos), alt, class, style,
+  sizes (default 100vw), priority ("high" for the LCP image; otherwise lazy).
+{%- endcomment -%}
+{%- assign base = '/assets/images/photos/' | append: include.name -%}
+<img{% if include.class %} class="{{ include.class }}"{% endif %}
+     src="{{ base | append: '.jpg' | relative_url }}"
+     srcset="{{ base | append: '-480.webp' | relative_url }} 480w, {{ base | append: '-800.webp' | relative_url }} 800w, {{ base | append: '-1200.webp' | relative_url }} 1200w"
+     sizes="{{ include.sizes | default: '100vw' }}"
+     width="1448" height="2172"
+     alt="{{ include.alt }}"{% if include.style %}
+     style="{{ include.style }}"{% endif %}
+     {% if include.priority == "high" %}fetchpriority="high" decoding="async"{% else %}loading="lazy" decoding="async"{% endif %} />
