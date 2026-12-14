@@ -24,7 +24,7 @@ permalink: /contact/
             <dt style="font-family:var(--font-sans); font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--gold-deep); margin:0;">Phone</dt>
             <dd style="margin:0; font-family:var(--font-display); font-size:24px; color:var(--espresso); line-height:1.3;">
               <a href="tel:{{ site.contact.phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">{{ site.contact.phone }}</a>
-              <span style="display:block; font-family:var(--font-sans); font-size:13px; color:var(--walnut); margin-top:4px;">Direct line, Monday to Saturday.</span>
+              <span style="display:block; font-family:var(--font-sans); font-size:13px; color:var(--walnut); margin-top:4px;">RE/MAX office line, Monday to Saturday. Ask for Maryam.</span>
             </dd>
           </div>
           <div style="display:grid; grid-template-columns: 110px 1fr; gap:18px; align-items:baseline;">
@@ -172,7 +172,7 @@ permalink: /contact/
       <div class="faq-item">
         <h3 class="faq-item__q">What's the best way to reach you?</h3>
         <p class="faq-item__a">
-          Phone for time-sensitive questions, email for anything that benefits from a written record or attachments. I read every email and return every call personally. The office line at 905-731-2000 reaches the front desk first; mention you are trying to reach me directly and they will route you.
+          Phone for time-sensitive questions, email for anything that benefits from a written record or attachments. I read every email and return every call personally. The office line at {{ site.contact.phone }} reaches the front desk first; mention you are trying to reach me directly and they will route you.
         </p>
       </div>
     </div>
