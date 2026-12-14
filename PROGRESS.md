@@ -10,10 +10,10 @@ Sizes: S = under an hour, M = a few hours, L = split across sessions.
 
 | Rank | Issue | Title | Size | Status |
 | ---- | ----- | ----- | ---- | ------ |
-| 1 | #16 | Sell page valuation form does nothing on submit | M | PR #31 (draft). Works now via email fallback. Maryam will share Formspree details later; then paste the endpoint into `forms.valuation_endpoint` |
-| 2 | #20 | Page speed: oversized photos, image dimensions, font import | L | Part 1 (images) PR #32 (draft). Part 2 (fonts) next |
-| 3 | #23 | Footer brokerage disclosure missing surname | S | PR #33 ready for review. Maryam confirmed "Maryam Haghighi" is her RECO-registered name |
-| 4 | #22 | Contact page contradicts itself about the phone line | S | PR #35 (draft). Maryam confirmed 905-731-2000 is the office line (no direct number on the site) |
+| 1 | #16 | Sell page valuation form does nothing on submit | M | Done, PR #31 merged. Uses email fallback until Maryam shares Formspree details; then paste the endpoint into `forms.valuation_endpoint` |
+| 2 | #20 | Page speed: oversized photos, image dimensions, font import | L | Part 1 (images) done, PR #32 merged. Part 2 (fonts) next |
+| 3 | #23 | Footer brokerage disclosure missing surname | S | Done, PR #33 merged |
+| 4 | #22 | Contact page contradicts itself about the phone line | S | Done, PR #35 merged |
 | 5 | #19 | Journal posts end in a dead end (CTA, related reading, back link) | M | Not started |
 | 6 | #24 | Remove remaining uses of "quiet" | S | Not started |
 | 7 | #25 | About page and Journal title still lead with GTA | S | Not started |
@@ -37,7 +37,8 @@ Start with #20 part 2 (fonts), then #19.
 
 ## Notes for next session
 
-- PROGRESS.md lives on its own tracking PR so issue PRs never conflict over it.
+- Update PROGRESS.md in its own small PR so issue PRs never conflict over it.
+- Maryam lets Claude merge PRs once build and mobile/desktop checks pass (said 2026-12-14).
 - Build check: `bundle exec jekyll build` (gems in `vendor/bundle`).
 - Valuation form endpoint is set in `_config.yml` under `forms.valuation_endpoint`.
   Empty means the form falls back to opening a prefilled email.
