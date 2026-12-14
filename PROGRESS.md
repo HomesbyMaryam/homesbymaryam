@@ -10,10 +10,10 @@ Sizes: S = under an hour, M = a few hours, L = split across sessions.
 
 | Rank | Issue | Title | Size | Status |
 | ---- | ----- | ----- | ---- | ------ |
-| 1 | #16 | Sell page valuation form does nothing on submit | M | PR #31 (draft). Works now via email fallback; needs a Formspree endpoint for direct-to-inbox |
+| 1 | #16 | Sell page valuation form does nothing on submit | M | PR #31 (draft). Works now via email fallback. Maryam will share Formspree details later; then paste the endpoint into `forms.valuation_endpoint` |
 | 2 | #20 | Page speed: oversized photos, image dimensions, font import | L | Part 1 (images) PR #32 (draft). Part 2 (fonts) next |
-| 3 | #23 | Footer brokerage disclosure missing surname | S | PR #33 (draft), waiting for Maryam to confirm her RECO-registered name |
-| 4 | #22 | Contact page contradicts itself about the phone line | S | Waiting for Maryam: is 905-731-2000 a direct line or the office front desk? |
+| 3 | #23 | Footer brokerage disclosure missing surname | S | PR #33 ready for review. Maryam confirmed "Maryam Haghighi" is her RECO-registered name |
+| 4 | #22 | Contact page contradicts itself about the phone line | S | PR #35 (draft). Maryam confirmed 905-731-2000 is the office line (no direct number on the site) |
 | 5 | #19 | Journal posts end in a dead end (CTA, related reading, back link) | M | Not started |
 | 6 | #24 | Remove remaining uses of "quiet" | S | Not started |
 | 7 | #25 | About page and Journal title still lead with GTA | S | Not started |
@@ -27,7 +27,13 @@ Sizes: S = under an hour, M = a few hours, L = split across sessions.
 
 ## Next session
 
-Start with #20 part 2 (fonts), then #19. #22 waits on Maryam's answer.
+Start with #20 part 2 (fonts), then #19.
+
+## Answers from Maryam (2026-12-14)
+
+- Registered name: "Maryam Haghighi" (exact, as with RECO).
+- 905-731-2000 is the RE/MAX office line, not a direct line.
+- Formspree: not set up yet; she will share the details later.
 
 ## Notes for next session
 
