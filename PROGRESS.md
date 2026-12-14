@@ -10,9 +10,9 @@ Sizes: S = under an hour, M = a few hours, L = split across sessions.
 
 | Rank | Issue | Title | Size | Status |
 | ---- | ----- | ----- | ---- | ------ |
-| 1 | #16 | Sell page valuation form does nothing on submit | M | In PR, needs a Formspree form ID from Maryam to deliver to inbox (email fallback works now) |
-| 2 | #20 | Page speed: oversized photos, image dimensions, font import | L | Part 1 (images) in PR. Part 2 (fonts) open |
-| 3 | #23 | Footer brokerage disclosure missing surname | S | In draft PR, waiting for Maryam to confirm her registered name |
+| 1 | #16 | Sell page valuation form does nothing on submit | M | PR #31 (draft). Works now via email fallback; needs a Formspree endpoint for direct-to-inbox |
+| 2 | #20 | Page speed: oversized photos, image dimensions, font import | L | Part 1 (images) PR #32 (draft). Part 2 (fonts) next |
+| 3 | #23 | Footer brokerage disclosure missing surname | S | PR #33 (draft), waiting for Maryam to confirm her RECO-registered name |
 | 4 | #22 | Contact page contradicts itself about the phone line | S | Waiting for Maryam: is 905-731-2000 a direct line or the office front desk? |
 | 5 | #19 | Journal posts end in a dead end (CTA, related reading, back link) | M | Not started |
 | 6 | #24 | Remove remaining uses of "quiet" | S | Not started |
@@ -24,6 +24,10 @@ Sizes: S = under an hour, M = a few hours, L = split across sessions.
   `assets/css/main.scss:4` to `<link rel="preconnect">` + `<link rel="stylesheet">`
   in `_layouts/default.html`, and trim the 9 weights to the ones used.
   Then record a Lighthouse before/after and close #20.
+
+## Next session
+
+Start with #20 part 2 (fonts), then #19. #22 waits on Maryam's answer.
 
 ## Notes for next session
 
