@@ -39,7 +39,7 @@ permalink: /about/
         </div>
       </div>
       <div>
-        <img class="about-photo" src="{{ '/assets/images/photos/maryam-headshot-studio.jpg' | relative_url }}" alt="Maryam Haghighi portrait" />
+        {% include photo.html name="maryam-headshot-studio" class="about-photo" alt="Maryam Haghighi portrait" sizes="(max-width: 960px) 100vw, 45vw" priority="high" %}
       </div>
     </div>
   </div>
@@ -48,7 +48,7 @@ permalink: /about/
 <section class="section section--alt section--pad-120">
   <div class="section__inner">
     <div class="two-col two-col--equal">
-      <img src="{{ '/assets/images/photos/maryam-magazines.jpg' | relative_url }}" alt="" style="width:100%; border-radius:4px;" />
+      {% include photo.html name="maryam-magazines" alt="" style="width:100%; height:auto; border-radius:4px;" sizes="(max-width: 960px) 100vw, 45vw" %}
       <div>
         <p class="eyebrow">How I work</p>
         <h2 class="section-title">Buying, selling, investing.</h2>
