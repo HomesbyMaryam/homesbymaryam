@@ -39,6 +39,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - CLAUDE.md
+  - PROGRESS.md
   - vendor
   - node_modules
   - .claude
