@@ -54,6 +54,12 @@ defaults:
     values:
       layout: "post"
 
+# Form backends. Paste a Formspree endpoint (https://formspree.io/f/xxxx)
+# to deliver valuation requests straight to the inbox. Left empty, the form
+# opens a prefilled email to contact.email instead.
+forms:
+  valuation_endpoint: ""
+
 contact:
   phone: "905-731-2000"
   email: "maryam@homesbymaryam.ca"
