@@ -3,7 +3,7 @@ title: "Who Are Condo Buyers? Understanding the Market and Their Needs"
 date: 2025-03-25
 category: "Buying Tips"
 read: "4 min"
-description: "The condo market attracts a wide variety of buyers, from first-time homeowners to seasoned investors. Understanding their motivations helps everyone navigate the market more effectively."
+description: "From first-time owners to seasoned investors, condo buyers want different things. Understanding their motivations helps you buy or sell with confidence."
 tone: ["#FAF7F2", "#E4DCCD"]
 source: "https://homesbymaryam.ca/183-2/"
 ---
