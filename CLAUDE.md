@@ -2,7 +2,7 @@
 
 This repo is the production website **https://homesbymaryam.ca** for
 Maryam Haghighi, a King City specialist and York Region REALTOR®
-(RE/MAX You Community Realty Brokerage). Read this file before doing
+(RE/MAX Your Community Realty). Read this file before doing
 any work in the repo.
 
 ## Stack
