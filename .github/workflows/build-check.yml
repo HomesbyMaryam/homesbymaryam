@@ -1,0 +1,55 @@
+name: Build check
+
+# Runs on every pull request so a Journal draft (or any change) is proven to
+# build before Maryam is asked to approve it.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build (including future-dated drafts)
+        run: bundle exec jekyll build --future
+        env:
+          JEKYLL_ENV: production
+
+      - name: Brand rules on added lines
+        run: |
+          EMDASH=$(printf '\342\200\224')
+          BASE="origin/${{ github.base_ref }}"
+          HITS=$(git diff "$BASE"...HEAD -- '*.html' '*.md' '*.yml' '*.scss' \
+                   ':!.claude' ':!.github' ':!CLAUDE.md' ':!PROGRESS.md' \
+                 | grep '^+' | grep -nE "${EMDASH}|\bqu[i]et\b" || true)
+          if [ -n "$HITS" ]; then
+            echo "$HITS"
+            echo "::error::Em-dash or banned brand word in added lines (see CLAUDE.md)."
+            exit 1
+          fi
+          echo "Brand rules OK"
+
+      - name: New Journal posts render with a share image
+        run: |
+          BASE="origin/${{ github.base_ref }}"
+          for f in $(git diff --name-only --diff-filter=A "$BASE"...HEAD -- '_posts/*.md'); do
+            slug=$(basename "$f" .md | sed -E 's/^[0-9]{4}-[0-9]{2}-[0-9]{2}-//')
+            page="_site/journal/$slug/index.html"
+            test -f "$page" || { echo "::error::$f did not render to $page"; exit 1; }
+            grep -q 'property="og:image"' "$page" || { echo "::error::$f has no share image (image: in frontmatter)"; exit 1; }
+            echo "OK $slug"
+          done

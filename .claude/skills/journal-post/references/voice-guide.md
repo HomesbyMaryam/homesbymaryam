@@ -11,7 +11,8 @@ reader who's making a real decision about a real home.
   This isn't a generic GTA blog. Lead with King City whenever the
   topic allows; if it doesn't fit King City directly, lead with York
   Region. Toronto/GTA is the broader frame.
-- **The reader is buying, selling, or investing in this corridor**.
+- **The reader is buying, renting, selling, or investing in this corridor**.
+  Renters get the same respect and depth as buyers; many are future buyers.
   Assume some financial literacy. Don't condescend, but don't assume
   insider language either — explain TRREB, CMHC, NRST, stress test,
   cap rate, etc. on first use.
@@ -53,7 +54,8 @@ reader who's making a real decision about a real home.
 
 ## Structure
 
-A standard post is **800–1,100 words**. Use this skeleton:
+A standard post is **900 to 1,400 words** (monthly market updates 600 to
+900). Use this skeleton:
 
 1. **Lede** (2–3 sentences). State the question or shift the post is
    about. Anchor it in a specific local observation if possible

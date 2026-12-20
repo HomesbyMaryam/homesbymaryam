@@ -66,7 +66,23 @@
       "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
       "author": { "@id": "{{ base }}/about/#maryam" },
       "publisher": { "@id": "{{ base }}/#business" },
-      "mainEntityOfPage": { "@id": "{{ page.url | absolute_url }}" }
+      "mainEntityOfPage": { "@id": "{{ page.url | absolute_url }}" }{% if page.image %},
+      "image": "{{ page.image | absolute_url }}"{% endif %}{% if page.keywords %},
+      "keywords": {{ page.keywords | join: ", " | jsonify }}{% endif %}{% if page.category %},
+      "articleSection": {{ page.category | jsonify }}{% endif %}
+    }{% endif %}{% if page.layout == "post" and page.faq and page.faq.size > 0 %},
+    {
+      "@type": "FAQPage",
+      "@id": "{{ page.url | absolute_url }}#faq",
+      "mainEntity": [
+        {%- for item in page.faq %}
+        {
+          "@type": "Question",
+          "name": {{ item.q | strip | jsonify }},
+          "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | markdownify | strip_html | strip_newlines | strip | jsonify }} }
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
     }{% endif %},
     {
       "@type": "BreadcrumbList",

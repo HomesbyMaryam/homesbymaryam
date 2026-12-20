@@ -6,6 +6,7 @@ read: "7 min"
 description: "In two decades, Canada's housing market went from a stable local industry to a magnet for investment and immigration. Here's what drove the surge."
 tone: ["#cfc4ac", "#a99680"]
 source: "https://homesbymaryam.ca/why-the-canadian-housing-market-became-so-popular/"
+image: /assets/images/journal/why-the-canadian-housing-market-became-so-popular-og.jpg
 ---
 
 Over the past two decades, the Canadian housing market has gained worldwide attention, transforming from a stable local industry into a hotbed of investment, immigration, and economic growth. But what exactly sparked this boom in popularity? Let's explore the key factors behind the surge in Canada's real estate fame.

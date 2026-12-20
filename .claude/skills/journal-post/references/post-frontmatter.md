@@ -19,12 +19,30 @@ tone: ["#F1ECE3", "#C9BFAE"]
 
 | Field         | Type     | Notes                                                              |
 | ------------- | -------- | ------------------------------------------------------------------- |
-| `title`       | string   | Title case. No em-dashes. < 70 chars (Google SERP cutoff).         |
+| `title`       | string   | Title case. No em-dashes. Aim for 40 to 60 chars (the site appends " \| Homes by Maryam"). |
 | `date`        | YYYY-MM-DD | Use today's date when publishing.                                 |
 | `category`    | string   | One of the allowed values below.                                   |
 | `description` | string   | One or two sentences, under 160 chars. Used for `<meta>` and OG.   |
 | `read`        | string   | Realistic estimate at ~220 wpm. Format: "N min" (e.g. "5 min").    |
 | `tone`        | array of two hex colors | Light-to-dark gradient for the blog-card cover. Match the category table. |
+
+## Fields used by the weekly program (required for weekly posts)
+
+```yaml
+date: 2027-01-05 09:00:00 -0500     # scheduled publish time; -0400 in daylight time
+image: /assets/images/journal/<slug>-og.jpg
+keywords: ["primary keyword", "secondary one", "secondary two"]
+faq:
+  - q: "Do King City homes have municipal water?"
+    a: "Answer in 40 to 80 words. Plain text or simple Markdown (links allowed)."
+```
+
+| Field      | Notes |
+| ---------- | ----- |
+| `date`     | Date and 09:00 time of the planned Tuesday. Must match the filename date. A future date keeps the post hidden until the daily deploy after that time. |
+| `image`    | The 1200 x 630 share card made by `scripts/journal_graphics.py`. Social previews and the Article schema use it. |
+| `keywords` | First item is the primary keyword (see the Keyword log). Not shown on the page; used in the Article schema and for tracking. |
+| `faq`      | 3 to 5 items. The layout renders them under "Common questions" after the body and emits FAQPage schema. Do not repeat the FAQ in the body. Use double quotes; escape any inner double quotes. |
 
 ## Optional fields
 
@@ -40,7 +58,8 @@ The `/journal` page filters by this exact list. Don't introduce new
 categories without updating the journal layout's chip list.
 
 - `"Market Updates"` — macro / data / policy / rates
-- `"Buying Tips"` — process, qualifying, offer strategy
+- `"Buying Tips"`: process, qualifying, offer strategy
+- `"Renting"`: tenant-side guides, rent vs buy, finding and securing a rental
 - `"Selling Tips"` — pricing, staging, marketing, timing
 - `"Investment"` — portfolio, cap rates, tenant economics
 - `"Neighbourhoods"` — specific area deep-dives (King City, Aurora, etc.)
@@ -56,6 +75,7 @@ light corner, the second is the darker corner.
 | ----------------- | -------------------------- |
 | Market Updates    | `["#F1ECE3", "#C9BFAE"]`   |
 | Buying Tips       | `["#FAF7F2", "#E4DCCD"]`   |
+| Renting           | `["#ECE7DC", "#7C8A6E"]`   |
 | Selling Tips      | `["#EDE3D0", "#B4933A"]`   |
 | Investment        | `["#E5D9C1", "#8C6F26"]`   |
 | Neighbourhoods    | `["#E4DCCD", "#B5654A"]`   |
@@ -97,7 +117,7 @@ Examples:
 ## Description rules
 
 - One or two complete sentences ending with a period.
-- Under 160 characters total (Google SERP cutoff is ~158).
+- 140 to 158 characters (Google's cutoff is about 158).
 - No em-dashes, no markdown formatting.
 - Restate the post's actual angle. Don't tease ("Find out what's
   happening in King City!"); state ("King City detached sales rose

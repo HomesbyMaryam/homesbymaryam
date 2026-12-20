@@ -6,6 +6,7 @@ read: "4 min"
 description: "From first-time owners to seasoned investors, condo buyers want different things. Understanding their motivations helps you buy or sell with confidence."
 tone: ["#FAF7F2", "#E4DCCD"]
 source: "https://homesbymaryam.ca/183-2/"
+image: /assets/images/journal/who-are-condo-buyers-og.jpg
 ---
 
 Condominiums represent an attractive real estate option for a diverse range of buyers. The following explores the key demographics and motivations behind purchasing a condo.

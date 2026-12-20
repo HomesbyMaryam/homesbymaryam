@@ -1,0 +1,54 @@
+name: Publish approved Journal post
+
+# Maryam approves a Journal draft by commenting APPROVED on its review PR.
+# Only her comment, only on PRs labelled journal-review, and only a plain
+# approval (not "approved, but change X") will merge it.
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: journal-approve-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.user.login == 'HomesbyMaryam' &&
+      contains(github.event.issue.labels.*.name, 'journal-review')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Is this a plain approval?
+        id: check
+        env:
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          b=$(printf '%s' "$BODY" | tr -d '[:space:][:punct:]' | tr '[:upper:]' '[:lower:]')
+          case "$b" in
+            approved|approve|publish|publishit) echo "ok=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "ok=false" >> "$GITHUB_OUTPUT"; echo "Not an approval comment; nothing to do." ;;
+          esac
+
+      - name: Merge and deploy
+        if: steps.check.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if ! gh pr checks "$PR" --repo "$REPO" > /tmp/checks.txt 2>&1; then
+            cat /tmp/checks.txt
+            gh pr comment "$PR" --repo "$REPO" --body "Thanks, Maryam. The build check has not passed yet, so this was not published. Comment APPROVED again once the check is green, or ask Claude to fix it."
+            exit 1
+          fi
+          gh pr merge "$PR" --repo "$REPO" --squash --delete-branch
+          # Merges made with the Actions token do not trigger other workflows,
+          # so start the site deploy explicitly.
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          gh pr comment "$PR" --repo "$REPO" --body "Approved and merged. The post goes live at its scheduled time (Tuesday 9 AM), or within a few minutes if that time has already passed. The social captions and Instagram image are in the _social folder."

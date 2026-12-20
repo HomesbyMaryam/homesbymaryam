@@ -14,7 +14,12 @@ Before you start, read these three references in order:
 
 1. `.claude/skills/journal-post/references/voice-guide.md`
 2. `.claude/skills/journal-post/references/post-frontmatter.md`
-3. `.claude/skills/journal-post/references/topic-backlog.md`
+3. `.claude/skills/journal-post/references/seo-playbook.md`
+4. `.claude/skills/journal-post/references/editorial-calendar.md`
+5. `.claude/skills/journal-post/references/topic-backlog.md` (reserve list)
+
+For the scheduled weekly program (draft, review PR, approval, publish),
+`/weekly-journal` drives this skill; see `.claude/commands/weekly-journal.md`.
 
 Also re-read `CLAUDE.md` for the project-wide rules (no em-dashes,
 King City positioning, Canadian English, etc.). Treat all of these as
@@ -27,12 +32,16 @@ Follow these steps in order. Mark each one as you go.
 ### 1. Pick the topic
 
 - If the user passed a topic argument (e.g. `/new-journal-post King City spring market`), use it as the working topic.
-- Otherwise, open `references/topic-backlog.md` and pick the highest-priority topic that fits the current month (the backlog is annotated by season). Skip topics already covered — check `_posts/` titles before choosing.
+- Otherwise, take the next `Planned` row in `references/editorial-calendar.md`. If the calendar is empty, use `references/topic-backlog.md` (annotated by season). Skip topics already covered: check `_posts/` titles and the Keyword log before choosing.
 - If nothing in the backlog fits and no argument was given, ask the user for a topic. Do not invent one silently.
 
 State the topic to the user in one line before continuing.
 
-### 2. Research (only if needed)
+### 2. SEO brief, then research
+
+Write the SEO brief described in `references/seo-playbook.md` (primary
+and secondary keywords, intent, FAQ questions, internal links). Then
+research only what the post needs:
 
 Most posts in the backlog have built-in angles and don't need
 research. Use `WebSearch` only when:
@@ -40,7 +49,8 @@ research. Use `WebSearch` only when:
 - The topic depends on **current** market data, rates, or policy (e.g. Bank of Canada rate change, TRREB monthly report, new Ontario regulation).
 - You need a recent statistic to anchor the lede.
 
-Cap research at **3 web queries**. Capture only the facts you'll
+Cap research at **3 web queries** for a manual post (the weekly run
+allows 6 in total, including the SEO brief). Capture only the facts you'll
 actually use; don't dump search results into context. Prefer
 authoritative sources (Bank of Canada, TRREB, CMHC, government of
 Ontario, Globe and Mail, Toronto Star).
@@ -73,7 +83,8 @@ Confirm every field matches `references/post-frontmatter.md`:
 - `description` is one or two sentences, under 160 characters, ends with a period, no em-dashes.
 - `read` is realistic (assume 220 wpm reading speed).
 - `tone` matches the category's palette in the table.
-- `excerpt_text` is optional but recommended — one sentence that hooks the reader, used on the home and journal cards.
+- `excerpt_text` is optional but recommended: one sentence that hooks the reader, used on the home and journal cards.
+- Weekly posts also need `keywords`, `faq` and `image` (see the spec), and pass the on-page checklist in `references/seo-playbook.md`.
 
 ### 5. Choose the slug and write the file
 
@@ -100,10 +111,20 @@ If anything is found, replace with the appropriate punctuation
 (comma, period, colon, semicolon, or parentheses) per the
 `CLAUDE.md` rule.
 
+### 6b. Share graphics
+
+```bash
+python3 scripts/journal_graphics.py _posts/YYYY-MM-DD-<slug>.md
+```
+
+Add the printed `image:` line to the frontmatter and look at both images
+(Read tool) before moving on. For the social captions, follow
+`references/social-pack.md`.
+
 ### 7. Build check
 
 ```bash
-bundle exec jekyll build 2>&1 | tail -10
+bundle exec jekyll build --future 2>&1 | tail -10
 ```
 
 The build must succeed and the new post must appear in
@@ -118,6 +139,9 @@ Reply to the user with:
 - The category, read time, and word count.
 - The first sentence of the lede so they can scan it.
 - A one-line offer: "Want me to open a PR with this post?"
+
+When this skill runs inside `/weekly-journal`, skip the offer and return
+to that command, which opens the review PR itself.
 
 Do not commit or push without an explicit yes from the user.
 

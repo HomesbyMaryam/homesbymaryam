@@ -6,6 +6,7 @@ read: "7 min"
 description: "Tenant screening protects your investment, but Ontario sets specific rules for landlords. Here's how to balance rigour with compliance."
 tone: ["#DEDFE0", "#6E665C"]
 source: "https://homesbymaryam.ca/a-guide-to-approving-tenants-in-ontario-best-practices-and-legal-considerations/"
+image: /assets/images/journal/approving-tenants-in-ontario-og.jpg
 ---
 
 ## Overview

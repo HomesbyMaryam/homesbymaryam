@@ -6,6 +6,7 @@ read: "6 min"
 description: "Your first home is one of the biggest financial decisions you'll make. Knowing when to make the leap sets you up for long-term stability."
 tone: ["#d6cdb8", "#b8a888"]
 source: "https://homesbymaryam.ca/finding-the-right-time-to-buy-your-first-home/"
+image: /assets/images/journal/finding-the-right-time-to-buy-your-first-home-og.jpg
 ---
 
 Buying your first home is one of the biggest financial and emotional decisions you'll ever make. It's not just about finding a property you love. It's about ensuring the timing is right for both your personal circumstances and the housing market. Knowing when to make the leap can help you avoid unnecessary stress and set yourself up for long-term stability.

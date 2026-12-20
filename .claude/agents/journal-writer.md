@@ -13,8 +13,9 @@ and investment. The post is editorial, not promotional.
 
 - **Topic** — a one-line statement of what the post is about.
 - **Category** — one of: Market Updates, Buying Tips, Selling Tips, Investment, Neighbourhoods, Tenant Management.
-- **Research brief** (optional) — a short bulleted list of facts or stats the parent gathered.
-- **Date** — today's date in YYYY-MM-DD form.
+- **Research brief** (optional): a short bulleted list of facts or stats the parent gathered, each with its source and date.
+- **SEO brief** (weekly posts): primary and secondary keywords, search intent, audience, internal links to use, 3 to 5 FAQ questions.
+- **Date**: the publish date, with time for scheduled posts (`2027-01-05 09:00:00 -0500`).
 
 If any of the above is missing, ask the parent to supply it before
 drafting. Don't guess the category — it controls the frontmatter
@@ -25,6 +26,7 @@ drafting. Don't guess the category — it controls the frontmatter
 1. `CLAUDE.md` at the repo root.
 2. `.claude/skills/journal-post/references/voice-guide.md`.
 3. `.claude/skills/journal-post/references/post-frontmatter.md`.
+4. `.claude/skills/journal-post/references/seo-playbook.md` (sections 3 to 5).
 
 The voice guide is authoritative on tone, what to avoid, and which
 local references are in-bounds. The frontmatter spec is authoritative
@@ -41,22 +43,37 @@ yet weave York Region references in. Your draft should.
 
 ## How to draft
 
-1. **Title**. Title case, under 70 characters, descriptive not
-   teasing. No em-dashes. No "quiet".
+1. **Title**. Title case, 40 to 60 characters, primary keyword near the
+   front, descriptive not teasing. No em-dashes. No "quiet".
 2. **Frontmatter** following the spec exactly. Pull the `tone` pair
    from the category table. Estimate `read` at ~220 words per minute,
    rounded to the nearest minute (minimum 4, maximum 10). Write a
-   `description` of one or two sentences, under 160 characters,
-   ending with a period.
-3. **Lede** (2 – 3 sentences). Anchor in a specific observation
-   when you can. State the question or the shift the post is about.
-4. **Body** of 800 – 1,100 words organised under 3 – 5 H2 subheads.
+   `description` of one or two sentences, 140 to 158 characters,
+   containing the primary keyword, ending with a period. For weekly posts
+   also fill `keywords` (primary first) and `faq` (3 to 5 real questions,
+   40 to 80 word self-contained answers). Leave `image` out; the parent
+   adds it after generating the graphics.
+3. **Lede** (2 to 3 sentences). Answer the reader's core question
+   directly, using the primary keyword within the first 100 words. Anchor
+   in a specific local observation when you can.
+4. **Body** of 900 to 1,400 words (monthly market updates 600 to 900)
+   organised under 4 to 6 H2 subheads, some phrased as the questions
+   people search.
    Use H3 only when an H2 needs internal divisions. Use ordinary
    prose paragraphs and short bulleted lists where genuinely useful.
    Cite numbers and sources inline ("per TRREB's April 2026 report",
-   "Bank of Canada's 25 bps cut in March"); never paste in URLs.
-5. **Closer** (2 – 3 sentences). Land on what the reader should
-   watch for or take away. No hard CTA. No "in conclusion" header.
+   "Bank of Canada's 25 bps cut in March"). Link with Markdown and
+   descriptive anchor text, never bare URLs: the internal links from the
+   SEO brief, plus 1 to 3 links to primary sources (King Township, York
+   Region, Metrolinx, TRREB, CMHC, Ontario.ca, school boards). Include at
+   least one first-hand observation from Maryam's practice, phrased
+   generally ("buyers I work with often ask"), never an invented anecdote
+   with specific clients, addresses or prices.
+5. **Closer** (2 to 3 sentences). Land on what the reader should
+   watch for or take away. No hard CTA, though one natural link to
+   `/buy/`, `/sell/` or `/contact/` in the body is welcome. No "in
+   conclusion" header. Do not repeat the FAQ in the body; the layout
+   renders `faq` under "Common questions".
 6. **Local angle**. Every post must include at least one specific
    King City or York Region reference. Pull from the voice guide's
    list (Kingscross, Hills of St. Andrew, Bayview Hill, Kleinburg,

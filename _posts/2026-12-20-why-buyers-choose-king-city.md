@@ -6,6 +6,7 @@ description: "Protected land, a GO station in the village, strong schools and ro
 read: "5 min"
 tone: ["#E4DCCD", "#B5654A"]
 excerpt_text: "King City's appeal is not an accident of the market; it rests on land rules, transit and schools that are hard to copy anywhere else in York Region."
+image: /assets/images/journal/why-buyers-choose-king-city-og.jpg
 ---
 
 King City is the largest community in King Township, a municipality of 27,333 people at the 2021 census, up 11.5% from 2016. That growth is modest by York Region standards, and that is the point. Buyers who end up here have usually looked at Vaughan, Aurora and Richmond Hill first, and what they find in King City is something those markets cannot easily offer: space that is protected, not just available.
