@@ -121,6 +121,16 @@ on-page hero image slot; the `image:` field is only the social share card
 
 ### Weekly Journal program (King City buyers and renters)
 
+**Maryam's setup answers (December 20, 2026):**
+
+- **Rental clients: yes.** She works with tenants and landlords, so renter
+  articles speak to renters directly and invite them to contact her.
+- **Social channels: Facebook and Instagram.** The Instagram account is new
+  with no posts yet. Write captions for `instagram` and `facebook` only.
+  She does not use LinkedIn; leave it out.
+- **Google Business Profile: not yet.** Skip the `gbp` caption until she
+  confirms her profile is live, then add it back.
+
 One post every Tuesday 9:00 AM Toronto time. Nothing is published without
 Maryam's explicit approval. The general "Claude may merge PRs once checks
 pass" permission covers website fixes only, never Journal posts.
