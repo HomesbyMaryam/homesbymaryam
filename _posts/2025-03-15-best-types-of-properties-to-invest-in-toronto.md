@@ -6,6 +6,7 @@ read: "5 min"
 description: "Condos, townhouses, detached homes, and multi-family properties each suit a different investment strategy. Here's how to match the property to the plan."
 tone: ["#E5D9C1", "#8C6F26"]
 source: "https://homesbymaryam.ca/best-types-of-properties-to-invest-in-toronto/"
+image: /assets/images/journal/best-types-of-properties-to-invest-in-toronto-og.jpg
 ---
 
 ## Overview

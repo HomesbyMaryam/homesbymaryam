@@ -6,6 +6,7 @@ read: "5 min"
 description: "Townhouses offer the perfect balance of affordability, convenience, and modern living, a practical choice in today's competitive real estate market."
 tone: ["#dcd2bf", "#aa977a"]
 source: "https://homesbymaryam.ca/why-more-people-are-considering-townhouses-a-smart-housing-choice/"
+image: /assets/images/journal/why-more-people-are-considering-townhouses-og.jpg
 ---
 
 In recent years, townhouses have gained significant popularity among homebuyers and investors alike. Offering a unique blend of affordability, convenience, and community living, townhouses are becoming a preferred choice for many. Whether you're a first-time buyer, downsizer, or investor, here's why townhouses are worth considering.

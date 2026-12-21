@@ -24,6 +24,10 @@ social:
 
 permalink: /journal/:slug/
 
+# Journal posts can be scheduled with a time, e.g. date: 2027-01-05 09:00:00 -0500.
+# Future-dated posts stay hidden until a build runs after that time.
+timezone: America/Toronto
+
 sass:
   style: compressed
   sass_dir: _sass
@@ -43,6 +47,7 @@ exclude:
   - vendor
   - node_modules
   - .claude
+  - scripts
 
 collections:
   listings:

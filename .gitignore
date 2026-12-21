@@ -17,3 +17,6 @@ pages/
 !.claude/agents/
 .claude/settings.local.json
 .claude/worktrees/
+
+# Python bytecode from scripts/
+__pycache__/

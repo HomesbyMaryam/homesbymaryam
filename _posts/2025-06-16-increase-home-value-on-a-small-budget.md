@@ -6,6 +6,7 @@ read: "6 min"
 description: "Improving your home doesn't always require a major renovation. Thoughtful, small upgrades can lift your property's value and appeal without a big spend."
 tone: ["#d6cdb8", "#aa977a"]
 source: "https://homesbymaryam.ca/how-to-increase-your-home-value-in-small-budget/"
+image: /assets/images/journal/increase-home-value-on-a-small-budget-og.jpg
 ---
 
 Improving your home doesn't always require a big renovation or major expense. With some thoughtful upgrades and a little effort, you can increase your property's value and appeal without spending a fortune. Whether you're preparing to sell, rent, or just want to enjoy a more beautiful living space, here are smart, budget-friendly ways to enhance your home.

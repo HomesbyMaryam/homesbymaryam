@@ -1,8 +1,23 @@
 # Editorial topic backlog
 
 A standing pipeline of Journal post ideas, organised by season and
-category. Use this when the `/new-journal-post` skill fires without
-a topic argument.
+category. The weekly program follows `editorial-calendar.md` first; this
+file is the reserve list when the calendar needs new rows or a manual
+`/new-journal-post` run has no topic argument.
+
+## King City buyers and renters (reserve, use before the seasonal lists)
+
+- **P1 · Renting**: Seneca King campus and King City rentals: what students
+  and staff should know about finding a place nearby.
+- **P1 · Buying Tips**: Buying an estate lot in King Township: the Oak Ridges
+  Moraine, conservation authority permits, and what they mean for your plans.
+- **P2 · Renting**: Renting a house vs. a basement apartment in King City:
+  costs, rules and what to check.
+- **P2 · Neighbourhoods**: Parks, trails and the Oak Ridges Trail: everyday
+  outdoor life in King City.
+- **P2 · Buying Tips**: King City property taxes explained, with a worked
+  example (general information, confirm with the Township).
+- **P3 · Neighbourhoods**: Kettleby and the smaller King Township hamlets.
 
 **How to use this file**:
 

@@ -6,6 +6,7 @@ read: "6 min"
 description: "A home is one of life's biggest financial decisions. A trusted agent brings the market knowledge, negotiation, and process that make a transaction succeed."
 tone: ["#d6cdb8", "#8a785f"]
 source: "https://homesbymaryam.ca/why-a-real-estate-agent-plays-a-crucial-role-in-your-property-purchase-or-investment/"
+image: /assets/images/journal/why-a-real-estate-agent-plays-a-crucial-role-og.jpg
 ---
 
 Real estate represents one of life's most significant financial decisions. Whether purchasing a home or investing in property, the process involves complexity that benefits from professional guidance. A real estate agent provides essential expertise, market knowledge, and negotiation capabilities that facilitate successful transactions.

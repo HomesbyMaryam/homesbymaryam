@@ -16,6 +16,13 @@ layout: default
 
   <div class="post-body">
     {{ content }}
+    {%- if page.faq and page.faq.size > 0 %}
+    <h2 id="common-questions">Common questions</h2>
+    {%- for item in page.faq %}
+    <h3>{{ item.q }}</h3>
+    {{ item.a | markdownify }}
+    {%- endfor %}
+    {%- endif %}
   </div>
 
   <div class="section section--alt">

@@ -11,7 +11,7 @@ permalink: /journal/
     <h1 class="section-title">Reading on the market.</h1>
 
     {% assign used_cats = site.posts | map: "category" | uniq %}
-    {% assign cat_order = "Market Updates,Buying Tips,Selling Tips,Investment,Neighbourhoods,Tenant Management" | split: "," %}
+    {% assign cat_order = "Market Updates,Buying Tips,Renting,Selling Tips,Investment,Neighbourhoods,Tenant Management" | split: "," %}
     <div class="filter-row" style="margin: 44px 0 56px;">
       <button class="chip is-active" data-cat="All" type="button">All</button>
       {% for c in cat_order %}

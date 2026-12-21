@@ -6,6 +6,7 @@ description: "King City's distinct pockets each serve different buyer profiles. 
 read: "4 min"
 tone: ["#E4DCCD", "#B5654A"]
 excerpt_text: "Not every corner of King City reads the same way; here is a practical breakdown of its distinct pockets and what each delivers for buyers."
+image: /assets/images/journal/king-city-neighbourhoods-buyers-guide-og.jpg
 ---
 
 King City sits roughly 40 kilometres north of Toronto's downtown core, yet its property mix spans century-old estates on country lots, a GO-accessible village core, and manicured executive subdivisions that share little in common beyond a postal code. That range is precisely what draws a specific kind of buyer: one who has ruled out the uniformity of suburban crescents but is not ready to walk away from York Region's school access and infrastructure. Understanding which pocket fits your priorities is the first decision worth making before a single showing is booked.

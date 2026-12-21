@@ -6,6 +6,7 @@ read: "6 min"
 description: "Immigration, tight supply, and resilient demand have kept Toronto and Vancouver housing in the spotlight, even through aggressive rate hikes."
 tone: ["#e2dcc9", "#c2b699"]
 source: "https://homesbymaryam.ca/understanding-the-housing-demand-surge-in-toronto-and-vancouver/"
+image: /assets/images/journal/understanding-the-housing-demand-surge-og.jpg
 ---
 
 ## Population Growth and Immigration
