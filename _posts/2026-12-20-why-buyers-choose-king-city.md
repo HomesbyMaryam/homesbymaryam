@@ -43,7 +43,7 @@ The housing stock in King City is broader than many buyers expect. Within a few 
 - Executive detached homes in established subdivisions such as Kingscross and the Hills of St. Andrew.
 - Estate properties on an acre or more along the concession roads, some with room for a pool, workshop or garden that a typical suburban lot cannot hold.
 
-That range lets buyers choose the trade-off that suits them: walkability and transit in the village, or privacy and acreage further out. Larger rural lots often rely on private wells and septic systems rather than municipal services, which is not a drawback in itself, but it does mean the inspection and due diligence look different. Budget for a septic inspection and water testing on any property that is not on municipal services.
+That range lets buyers choose the trade-off that suits them: walkability and transit in the village, or privacy and acreage further out. Larger rural lots often rely on private wells and septic systems rather than municipal services, which is not a drawback in itself, but it does mean the inspection and due diligence look different. Budget for a septic inspection and water testing on any property that is not on municipal services.{% assign guide = site.posts | where: 'url', '/journal/well-and-septic-king-city-buyers-guide/' | first %}{% if guide %} My guide to [well and septic in King City]({{ guide.url }}) sets out what to check first.{% endif %}
 
 ## Nature as Everyday Infrastructure
 

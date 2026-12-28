@@ -37,7 +37,7 @@ topic back one week and note it below.
 
 | Publish (Tue) | Theme | Working title | Primary keyword | Category | Status |
 | ------------- | ----- | ------------- | --------------- | -------- | ------ |
-| 2027-01-05 | Buyer | Buying a King City Home on Well and Septic: What to Check First | well and septic King City | Buying Tips | Planned |
+| 2027-01-05 | Buyer | Well and Septic in King City: What Buyers Should Check First | well and septic King City | Buying Tips | In review (PR #47) |
 | 2027-01-12 | Market | King City Real Estate in 2026: Year in Review and 2027 Outlook | King City real estate market | Market Updates | Planned |
 | 2027-01-19 | Renter | Renting in King City: A Tenant's Guide to Homes, Prices and Leases | houses for rent King City | Renting | Planned |
 | 2027-01-26 | Living | Nobleton, Schomberg or King City? Choosing Your King Township Village | King Township villages | Neighbourhoods | Planned |
