@@ -1,13 +1,22 @@
+{%- comment -%}
+  Closing call to action. With no parameters it renders the home-moving
+  version. Optional: eyebrow, title, lead, primary_label, primary_url,
+  subject (turns the second button into an email link), enquiry (analytics tag).
+{%- endcomment -%}
 <section class="section section--pad-140 cta-strip">
   <div class="section__inner section__inner--center">
-    <p class="eyebrow">Considering a move?</p>
-    <h2 class="cta-strip__title">A first conversation tells you<br />almost everything.</h2>
+    <p class="eyebrow">{{ include.eyebrow | default: "Considering a move?" }}</p>
+    <h2 class="cta-strip__title">{{ include.title | default: "A first conversation tells you<br />almost everything." }}</h2>
     <p class="cta-strip__lead">
-      Thirty minutes, in person at the Yonge Street office or over a phone call. We'll talk about the market, your timeline, and whether we're the right fit. No obligation, no follow-up calls.
+      {{ include.lead | default: "Thirty minutes, in person at the Yonge Street office or over a phone call. We'll talk about the market, your timeline, and whether we're the right fit. No obligation, no follow-up calls." }}
     </p>
     <div class="cta-strip__actions">
-      <a class="btn btn--gold" href="{{ '/contact/' | relative_url }}">Book the conversation</a>
+      <a class="btn btn--gold" href="{{ include.primary_url | default: '/contact/' | relative_url }}"{% if include.enquiry %} data-enquiry="{{ include.enquiry }}"{% endif %}>{{ include.primary_label | default: "Book the conversation" }}</a>
+      {%- if include.subject %}
+      <a class="btn btn--ghost" href="mailto:{{ site.contact.email }}?subject={{ include.subject | url_encode | replace: '+', '%20' }}"{% if include.enquiry %} data-enquiry="{{ include.enquiry }}"{% endif %}>Email in confidence</a>
+      {%- else %}
       <a class="btn btn--ghost" href="tel:{{ site.contact.phone | replace: ' ', '' | replace: '(', '' | replace: ')', '' | replace: '-', '' }}">Call {{ site.contact.phone }}</a>
+      {%- endif %}
     </div>
   </div>
 </section>

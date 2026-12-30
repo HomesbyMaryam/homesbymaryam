@@ -1,0 +1,17 @@
+{%- comment -%} Common questions from front matter. The same list feeds the FAQPage markup. {%- endcomment -%}
+{%- if include.items and include.items.size > 0 -%}
+<section class="section section--alt section--pad-120" aria-labelledby="common-questions">
+  <div class="section__inner">
+    <p class="eyebrow">Before you reach out</p>
+    <h2 class="section-title" id="common-questions">Common questions.</h2>
+    <div class="faq-list">
+      {%- for item in include.items %}
+      <div class="faq-item">
+        <h3 class="faq-item__q">{{ item.q | escape }}</h3>
+        <div class="faq-item__a">{{ item.a | markdownify }}</div>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif -%}

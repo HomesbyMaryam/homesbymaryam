@@ -1,8 +1,8 @@
 google_analytics: "G-K4EX19W5H7"
 
 title: "Homes by Maryam"
-tagline: "King City specialist · REALTOR® serving York Region & the GTA"
-description: "King City specialist and York Region REALTOR®. Guidance for buyers, sellers, and investors, backed by 20+ years across real estate, banking, and investment."
+tagline: "GTA REALTOR® · King City home specialist"
+description: "GTA REALTOR® for homes, businesses, and commercial property, and a King City home specialist. Guidance for buyers, sellers, and investors, backed by 20+ years across real estate, banking, and investment."
 url: "https://homesbymaryam.ca"
 baseurl: ""
 
@@ -82,5 +82,6 @@ nav:
   - { label: "About",    url: "/about/" }
   - { label: "Buy",      url: "/buy/" }
   - { label: "Sell",     url: "/sell/" }
+  - { label: "Business", url: "/business/" }
   - { label: "Journal",  url: "/journal/" }
   - { label: "Contact",  url: "/contact/" }

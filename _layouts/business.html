@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- comment -%}
+  Business & Commercial section. Front matter: eyebrow, heading, lead,
+  parent (url + name, inner pages only), crumb, service, faq, cta (optional).
+{%- endcomment -%}
+<section class="section section--pad-140 business-intro">
+  <div class="section__inner">
+    {%- if page.parent %}
+    <a class="post-back" href="{{ page.parent.url | relative_url }}">&larr; {{ page.parent.name | escape }}</a>
+    {%- endif %}
+    <p class="eyebrow">{{ page.eyebrow | escape }}</p>
+    <h1 class="section-title">{{ page.heading }}</h1>
+    <p class="lead">{{ page.lead }}</p>
+  </div>
+</section>
+
+{{ content }}
+
+{% include faq-section.html items=page.faq %}
+
+{% include cta-strip.html
+   eyebrow="In confidence"
+   title="Start with a call,<br />not your statements."
+   lead="Thirty minutes on what you own or want to buy, your timing, and who can know. The number is the RE/MAX office line: ask for Maryam. You don't need to say what it is about."
+   primary_label="Book a confidential call"
+   primary_url="/contact/#business"
+   subject="Confidential enquiry"
+   enquiry="business" %}

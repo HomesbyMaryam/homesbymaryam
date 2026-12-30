@@ -26,6 +26,7 @@
         "longitude": -79.4423
       },
       "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Greater Toronto Area" },
         { "@type": "City", "name": "King City" },
         { "@type": "AdministrativeArea", "name": "York Region" },
         { "@type": "City", "name": "Aurora" },
@@ -48,13 +49,25 @@
       "@id": "{{ base }}/about/#maryam",
       "name": "Maryam Haghighi",
       "jobTitle": "Sales Representative",
-      "description": "King City specialist and York Region REALTOR® with 20+ years of experience across real estate, banking, and technology, serving buyers, sellers, and investors across King City, Aurora, Richmond Hill, Vaughan, Newmarket, and the broader GTA.",
+      "description": "GTA REALTOR® for homes, businesses, and commercial property, and a King City home specialist, with 20+ years of experience across real estate, banking, and technology, serving buyers, sellers, and investors across King City, Aurora, Richmond Hill, Vaughan, Newmarket, and the broader GTA.",
       "url": "{{ base }}/about/",
       "worksFor": { "@id": "{{ base }}/#business" },
       "memberOf": {
         "@type": "Organization",
         "name": "Toronto Regional Real Estate Board (TRREB)"
       },
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Umplify Technologies Inc."
+      },
+      "knowsAbout": [
+        "Greater Toronto Area real estate",
+        "King City real estate",
+        "York Region real estate",
+        "Business sales and acquisitions",
+        "Business pricing",
+        "Commercial real estate"
+      ],
       "sameAs": ["https://www.linkedin.com/in/maryamsabet/"]
     }{% if page.layout == "post" %},
     {
@@ -70,7 +83,21 @@
       "image": "{{ page.image | absolute_url }}"{% endif %}{% if page.keywords %},
       "keywords": {{ page.keywords | join: ", " | jsonify }}{% endif %}{% if page.category %},
       "articleSection": {{ page.category | jsonify }}{% endif %}
-    }{% endif %}{% if page.layout == "post" and page.faq and page.faq.size > 0 %},
+    }{% endif %}{% if page.service %},
+    {
+      "@type": "Service",
+      "@id": "{{ page.url | absolute_url }}#service",
+      "name": {{ page.service | jsonify }},
+      "serviceType": {{ page.service | jsonify }},
+      "description": {{ page.description | jsonify }},
+      "url": "{{ page.url | absolute_url }}",
+      "provider": { "@id": "{{ base }}/#business" },
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Greater Toronto Area" },
+        { "@type": "City", "name": "Toronto" },
+        { "@type": "AdministrativeArea", "name": "York Region" }
+      ]
+    }{% endif %}{% if page.faq and page.faq.size > 0 %},
     {
       "@type": "FAQPage",
       "@id": "{{ page.url | absolute_url }}#faq",
@@ -93,11 +120,17 @@
           "position": 1,
           "name": "Home",
           "item": "{{ base }}/"
-        }{% unless page.url == "/" %},
+        }{% if page.parent %},
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "{{ page.title | escape }}",
+          "name": {{ page.parent.name | jsonify }},
+          "item": "{{ page.parent.url | absolute_url }}"
+        }{% endif %}{% unless page.url == "/" %},
+        {
+          "@type": "ListItem",
+          "position": {% if page.parent %}3{% else %}2{% endif %},
+          "name": {% if page.crumb %}{{ page.crumb | jsonify }}{% else %}"{{ page.title | escape }}"{% endif %},
           "item": "{{ page.url | absolute_url }}"
         }{% endunless %}
       ]
