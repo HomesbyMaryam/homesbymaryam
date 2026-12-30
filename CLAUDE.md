@@ -1,7 +1,7 @@
 # Homes by Maryam — project guide for Claude
 
 This repo is the production website **https://homesbymaryam.ca** for
-Maryam Haghighi, a King City specialist and York Region REALTOR®
+Maryam Haghighi, a GTA REALTOR® and King City home specialist
 (RE/MAX Your Community Realty). Read this file before doing
 any work in the repo.
 
@@ -33,11 +33,16 @@ There is a Claude Code launch config at `.claude/launch.json` named
 ## Brand & voice rules
 
 Maryam's positioning was rewritten in PR #9 from a generic GTA "quiet"
-landing page to a **King City specialist serving York Region**. All
-new copy must hold that line:
+landing page to a King City specialist serving York Region, then on
+2026-12-30 to **homes and businesses equally, across the GTA, with King City as
+the speciality for homes only**.
+All new copy must hold that line:
 
-- **Lead with King City**, then expand to York Region (Aurora,
-  Newmarket, Richmond Hill, Vaughan, Markham). The GTA is secondary.
+- **Homes and business carry equal weight** (Maryam, 2026-12-30). A visitor
+  must never think Maryam works in only one. Keep the paired panels on Home
+  and Contact the same size, with the same number of links.
+- **Lead with the GTA.** King City is the speciality for homes, never the
+  limit. Keep business and commercial copy GTA-wide, not tied to King City. The weekly Journal program keeps its King City focus.
 - **Voice**: deliberate, expert, locally rooted. Two decades across
   business, real estate, banking, and investment. Confident, not
   performative. Numbers behind every claim.
@@ -49,6 +54,22 @@ new copy must hold that line:
 - Prefer Canadian English spelling (neighbourhood, realise, modelling).
 - Active voice. Second person ("you") is allowed and encouraged.
 - Sentences should be confident, not hedged.
+
+## Business & Commercial section (`/business/`)
+
+Six pages in `business/`, layout `_layouts/business.html`. Homes and
+business carry equal weight across the site; this section covers the business side.
+
+- Maryam's title is Sales Representative. Describe M&A as a service, never as
+  a title. CFO of Umplify Technologies Inc. is a separate role: say so.
+- No track-record claims (deals closed, businesses bought or sold) unless
+  Maryam confirms the facts first.
+- Prices are "a value range", never "true value", "appraisal" or "certified
+  valuation". No legal, tax or accounting advice. No raising money from investors.
+- The conflict wording lives in `_includes/conflict-policy.html`. Do not edit
+  it without Maryam's approval.
+- The worked example's figures appear on four pages. Change them together.
+- Changes here need Maryam's explicit yes before merging, like Journal posts.
 
 ## Content rules for the Journal (`_posts/`)
 

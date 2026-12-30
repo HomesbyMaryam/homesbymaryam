@@ -144,4 +144,14 @@
         .finally(() => { button.disabled = false; });
     });
   }
+
+  // Business & commercial enquiries: count which button was used, nothing else.
+  document.querySelectorAll('[data-enquiry="business"]').forEach((a) => {
+    a.addEventListener("click", () => {
+      if (typeof window.gtag !== "function") return;
+      const href = a.getAttribute("href");
+      const type = href.startsWith("tel:") ? "phone" : href.startsWith("mailto:") ? "email" : "contact_page";
+      window.gtag("event", "business_enquiry_click", { link_type: type });
+    });
+  });
 })();
